@@ -1,0 +1,38 @@
+<%- include('partials/header') %>
+
+<h1>Library Records</h1>
+
+<% if (locals.error) { %>
+    <div class="alert alert-error"><%= error %></div>
+<% } %>
+
+<% if (books.length === 0) { %>
+    <p>No records found.</p>
+<% } else { %>
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Year</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% books.forEach(book => { %>
+                <tr>
+                    <td><%= book.title %></td>
+                    <td><%= book.author %></td>
+                    <td><%= book.year %></td>
+                    <td>
+                        <span class="badge badge-<%= book.status.toLowerCase() %>">
+                            <%= book.status %>
+                        </span>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+<% } %>
+
+<%- include('partials/footer') %>
